@@ -1,0 +1,307 @@
+/* Ko Sai Voice Clone — web version (VIP 1.1). Mirrors the Android app's look:
+   dark waves background, gold title, white text, dark translucent cards. */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Serif Myanmar", "Noto Serif", serif;
+  color: #ffffff;
+  background: #0b0b26 url("bg.jpg") center top / cover fixed no-repeat;
+  min-height: 100vh;
+}
+
+/* Dark veil over the background so text stays readable. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 32, 0.62);
+  z-index: -1;
+}
+
+.wrap { max-width: 680px; margin: 0 auto; padding: 12px 14px 40px; }
+
+/* ---- Header: logo on the LEFT, title centered across the FULL width ----
+   The title is absolutely centered on the page (not centered in the space
+   beside the logo) — the old Android heading bug must not be repeated. */
+header {
+  position: relative;
+  min-height: 64px;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+}
+header .logo {
+  width: 48px; height: 48px;
+  position: relative; z-index: 1;
+  flex: 0 0 auto;
+  border-radius: 12px;
+}
+header h1 {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  text-align: center;
+  font-family: "Playfair Display", "Noto Serif", serif;
+  font-weight: 700;
+  font-size: clamp(21px, 6.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  color: #FFD700;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+.tier-line { text-align: center; margin-top: 2px; min-height: 22px; }
+#freeBadge {
+  color: #FFD700;
+  font-weight: 700;
+  font-size: 20px;
+}
+#vipStatusLine {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.intro {
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 6px 0 14px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.notice {
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 16px;
+  user-select: text;
+}
+.notice b i, .notice i b { font-weight: 700; font-style: italic; }
+
+.card {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.card h2, .card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #FFD700;
+}
+.card h2 { font-size: 18px; }
+
+label.lbl {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+textarea, input[type="text"], input[type="search"] {
+  width: 100%;
+  font-family: "Noto Serif Myanmar", serif;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+}
+textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+textarea:focus, input:focus { border-color: #FFD700; }
+.counter { text-align: right; font-size: 13px; color: #d1d5db; margin-top: 4px; }
+
+button {
+  font-family: "Noto Serif Myanmar", serif;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+  padding: 10px 16px;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+
+.btn-primary {
+  background: #FFD700;
+  color: #111827;
+  font-weight: 700;
+  width: 100%;
+  padding: 13px;
+  font-size: 17px;
+}
+.btn-dark {
+  background: #1f2937;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.btn-blue {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 700;
+}
+.btn-danger { background: #b91c1c; color: #fff; }
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row .grow { flex: 1 1 auto; }
+
+.selected-voice { font-size: 15px; margin: 10px 0 4px; }
+.selected-voice.ok { color: #22c55e; }
+.selected-voice.no { color: #ef4444; }
+
+/* Speed pills — gold for the chosen speed, dark for the rest. */
+.speed-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.speed-pill {
+  flex: 1 1 0;
+  min-width: 52px;
+  padding: 9px 4px;
+  background: #111827;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-weight: 700;
+}
+.speed-pill.selected { background: #FFD700; color: #111827; border-color: #FFD700; }
+
+.progress-wrap { margin: 12px 0 4px; }
+progress {
+  width: 100%;
+  height: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+progress::-webkit-progress-bar { background: rgba(255, 255, 255, 0.2); border-radius: 7px; }
+progress::-webkit-progress-value { background: #22c55e; border-radius: 7px; }
+progress::-moz-progress-bar { background: #22c55e; border-radius: 7px; }
+.progress-text { font-size: 15px; margin-top: 4px; }
+.gen-preview {
+  font-size: 14px;
+  color: #d1d5db;
+  min-height: 20px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.status { font-size: 15px; min-height: 22px; line-height: 1.5; }
+
+.quotes {
+  text-align: center;
+  font-style: italic;
+  font-weight: 700;
+  color: #c084fc;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 54px;
+  margin: 18px 0 6px;
+  transition: opacity 0.3s;
+  white-space: pre-line;
+}
+
+.item {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 8px;
+}
+.item .name { font-weight: 700; font-size: 15px; user-select: text; }
+.item .sub { font-size: 13px; color: #9ca3af; margin-top: 2px; user-select: text; white-space: pre-line; }
+.item .row { margin-top: 10px; }
+.small-btn { padding: 7px 12px; font-size: 14px; }
+.small-btn.danger { background: #b91c1c; color: #fff; }
+.small-btn:disabled { opacity: 0.45; }
+
+.warn {
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+  user-select: text;
+}
+.empty-note { color: #9ca3af; font-size: 14px; margin-top: 8px; }
+
+footer {
+  text-align: center;
+  color: #d1d5db;
+  font-size: 14px;
+  margin-top: 22px;
+}
+
+/* ---- VIP page ---- */
+#vipPage { display: none; }
+#vipPage.show { display: block; }
+#homeScroll.hidden { display: none; }
+.vip-card { text-align: center; }
+.vip-card h2 { font-size: 20px; color: #FFD700; }
+.vip-card p, .vip-card div { user-select: text; }
+.vip-plans { text-align: left; display: inline-block; margin: 10px auto; line-height: 2; font-size: 16px; }
+.vip-plans b { color: #FFD700; }
+.vip-code-row { display: flex; gap: 8px; margin-top: 12px; }
+.vip-code-row input { flex: 1 1 auto; text-transform: uppercase; }
+.vip-status { min-height: 22px; margin-top: 8px; font-size: 15px; }
+
+/* ---- Modal + toast ---- */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50; padding: 16px;
+}
+.modal {
+  background: #1f2937;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.modal h3 { margin: 0 0 10px; font-size: 19px; }
+.modal .big { font-size: 20px; font-weight: 700; }
+.modal .small { font-size: 13px; margin-top: 12px; color: #d1d5db; }
+.modal p { font-size: 15px; line-height: 1.6; white-space: pre-line; }
+.modal .row { justify-content: center; margin-top: 16px; }
+.modal input[type="text"] { margin-top: 6px; }
+.rec-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #ef4444; display: inline-block;
+  margin-right: 8px;
+  animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+
+#toast {
+  position: fixed;
+  left: 50%; bottom: 26px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 60;
+  max-width: 92vw;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.hidden { display: none !important; }
