@@ -16,7 +16,7 @@ const CHAR_WARN_LEVELS = [15000, 10000, 5000];
 
 const $ = (id) => document.getElementById(id);
 const els = {};
-['textInput','controlInput','countText','statusText','genPreview','genProgressBar','genProgressText',
+['textInput','countText','statusText','genPreview','genProgressBar','genProgressText',
  'quotesText','selectedVoiceText','genBtn','saveBtn','playBtn','stopBtn','addVoiceBtn','recordVoiceBtn',
  'voiceFileInput','speedRow','speedCard','playRow','recentSection','recentList','voicesList',
  'homeScroll','vipPage','freeBadge','vipStatusLine','vipCodeInput','vipVerifyBtn','vipStatusText',
@@ -1040,7 +1040,7 @@ async function startDirectGeneration() {
   setStatus('Server နဲ့ ချိတ်ဆက်နေပါတယ်…');
   setGenProgress(0);
   directText = text;
-  directControl = els.controlInput.value.trim();
+  directControl = '';
   directChunks = splitText(text, CHUNK_LEN);
   directAudios = new Array(directChunks.length).fill(null);
   directFailedIndex = -1;
