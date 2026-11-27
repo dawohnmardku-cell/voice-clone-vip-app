@@ -1181,19 +1181,26 @@ if (!deviceId) {
   store.set('device_id', deviceId);
 }
 
-async function vipPost(path, body, timeoutMs = 30000) {
-  try {
-    const r = await fetch(VIP_SERVER + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: timeoutSignal(timeoutMs),
-    });
-    if (!r.ok) return null;
-    return await r.json();
-  } catch {
-    return null;
+async function vipPost(path, body, timeoutMs = 30000, allowRetry = true) {
+  // Server sleeps when idle (Vercel + Neon wake on first call) — retry once
+  // after a short wait so a cold start does not look like a dead server.
+  // Deduct must never be retried (a lost response would double-count chars).
+  const attempts = allowRetry ? 2 : 1;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const r = await fetch(VIP_SERVER + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: timeoutSignal(timeoutMs),
+      });
+      if (r.ok) return await r.json();
+    } catch {
+      // network error or timeout — retry below if allowed
+    }
+    if (i + 1 < attempts) await new Promise((resolve) => setTimeout(resolve, 4000));
   }
+  return null;
 }
 
 function parseExpiry(o) {
@@ -1253,7 +1260,7 @@ async function vipVerify(code) {
 }
 
 async function vipDeduct(code, chars) {
-  const o = await vipPost('/api/deduct', { code, chars });
+  const o = await vipPost('/api/deduct', { code, chars }, 30000, false);
   if (o === null) return null;
   const rem = ['remaining', 'remaining_chars', 'chars', 'chars_left']
     .map((k) => o[k]).find((v) => typeof v === 'number');
