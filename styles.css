@@ -56,7 +56,7 @@ header h1 {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
   pointer-events: none;
 }
-.tier-line { text-align: center; margin-top: 2px; min-height: 22px; }
+.tier-line { text-align: left; margin-top: 2px; min-height: 22px; }
 #freeBadge {
   color: #FFD700;
   font-weight: 700;
@@ -68,7 +68,7 @@ header h1 {
 }
 
 .intro {
-  text-align: center;
+  text-align: left;
   font-size: 17px;
   line-height: 1.6;
   margin: 6px 0 14px;
@@ -79,7 +79,6 @@ header h1 {
   background: rgba(0, 0, 0, 0.55);
   border-radius: 10px;
   padding: 12px 14px;
-  font-weight: 700;
   font-size: 15px;
   line-height: 1.7;
   margin: 0 0 16px;
@@ -97,7 +96,7 @@ header h1 {
 .card h2, .card h3 {
   margin: 0 0 10px;
   font-size: 17px;
-  color: #FFD700;
+  color: #ffffff;
 }
 .card h2 { font-size: 18px; }
 
@@ -120,7 +119,7 @@ textarea, input[type="text"], input[type="search"] {
 }
 textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
 textarea:focus, input:focus { border-color: #FFD700; }
-.counter { text-align: right; font-size: 13px; color: #d1d5db; margin-top: 4px; }
+.counter { text-align: right; font-size: 13px; color: #9ca3af; margin-top: 4px; }
 
 button {
   font-family: "Noto Sans Myanmar", "Myanmar Text", sans-serif;
@@ -187,10 +186,10 @@ progress {
 progress::-webkit-progress-bar { background: rgba(255, 255, 255, 0.2); border-radius: 7px; }
 progress::-webkit-progress-value { background: #22c55e; border-radius: 7px; }
 progress::-moz-progress-bar { background: #22c55e; border-radius: 7px; }
-.progress-text { font-size: 15px; margin-top: 4px; }
+.progress-text { font-size: 15px; margin-top: 4px; color: #22c55e; }
 .gen-preview {
   font-size: 14px;
-  color: #d1d5db;
+  color: #9ca3af;
   min-height: 20px;
   margin: 6px 0;
   line-height: 1.5;
@@ -198,10 +197,10 @@ progress::-moz-progress-bar { background: #22c55e; border-radius: 7px; }
 .status { font-size: 15px; min-height: 22px; line-height: 1.5; }
 
 .quotes {
-  text-align: center;
+  text-align: left;
   font-style: italic;
   font-weight: 700;
-  color: #c084fc;
+  color: #ffffff;
   font-size: 15px;
   line-height: 1.7;
   min-height: 54px;
@@ -236,8 +235,8 @@ progress::-moz-progress-bar { background: #22c55e; border-radius: 7px; }
 .empty-note { color: #9ca3af; font-size: 14px; margin-top: 8px; }
 
 footer {
-  text-align: center;
-  color: #d1d5db;
+  text-align: left;
+  color: #9ca3af;
   font-size: 14px;
   margin-top: 22px;
 }
@@ -252,6 +251,7 @@ footer {
 #homeScroll.hidden { display: none; }
 .vip-card { text-align: center; }
 .vip-card h2 { font-size: 20px; color: #FFD700; }
+.vip-card h3 { color: #FFD700; }
 .vip-card p, .vip-card div { user-select: text; }
 .vip-plans { text-align: left; display: inline-block; margin: 10px auto; line-height: 2; font-size: 16px; }
 .vip-plans b { color: #FFD700; }
