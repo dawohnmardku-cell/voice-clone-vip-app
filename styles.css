@@ -245,6 +245,10 @@ footer {
 /* ---- VIP page ---- */
 #vipPage { display: none; }
 #vipPage.show { display: block; }
+/* Serif font ONLY on the VIP page — the home page stays sans. */
+#vipPage, #vipPage input, #vipPage button {
+  font-family: "Noto Serif Myanmar", "Noto Serif", serif;
+}
 #homeScroll.hidden { display: none; }
 .vip-card { text-align: center; }
 .vip-card h2 { font-size: 20px; color: #FFD700; }
